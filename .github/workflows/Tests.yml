@@ -68,20 +68,22 @@ jobs:
             -   name: 💖 Check Swift 💖
                 run: swift --version
 
-    # these need no patches, so this checks that each release installs, SwiftPM included, and
-    # that the reproducers still pass
+    # this checks that each release installs, SwiftPM included, and that the reproducers at its
+    # tag pass
     Overlay:
         runs-on: ${{ matrix.runner }}
         name: Ubuntu 24.04 (${{ matrix.runner }}, ${{ matrix.overlay }})
         strategy:
             matrix:
                 runner: [ubuntu-24.04, ubuntu-24.04-arm]
-                overlay: [6.4.2-RELEASE-9b4f7d354, 6.4.3-RELEASE-8dfc47a85]
+                overlay: [6.4.2-RELEASE-9b4f7d354, 6.4.3-RELEASE-8dfc47a85, 6.4.4-RELEASE-e8eb31925]
                 include:
                     -   overlay: 6.4.2-RELEASE-9b4f7d354
                         release: 6.4.2-RELEASE
                     -   overlay: 6.4.3-RELEASE-8dfc47a85
                         release: 6.4.3-RELEASE
+                    -   overlay: 6.4.4-RELEASE-e8eb31925
+                        release: 6.4.4-RELEASE
         steps:
             -   name: 💖 Checkout repository 💖
                 uses: actions/checkout@v6

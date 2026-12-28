@@ -79,8 +79,8 @@ linux:
         -   name: Install Swift
             uses: rarestype/swift-install-action@master
             with:
-                swift-release: "6.4.3-RELEASE"
-                swift-overlay: "6.4.3-RELEASE-8dfc47a85"
+                swift-release: "6.4.4-RELEASE"
+                swift-overlay: "6.4.4-RELEASE-e8eb31925"
 
         -   name: Check Swift
             run: swift --version

@@ -25,8 +25,8 @@ inputs:
         type: string
 
     swift-overlay:
-        description: "On Linux, a rarestype/swift release, such as '6.4.3-RELEASE-8dfc47a85' \
-            for the release tagged 'swift-6.4.3-RELEASE-8dfc47a85', whose compiler, \
+        description: "On Linux, a rarestype/swift release, such as '6.4.4-RELEASE-e8eb31925' \
+            for the release tagged 'swift-6.4.4-RELEASE-e8eb31925', whose compiler, \
             standard library and SwiftPM replace the installed toolchain’s. It must be built for the \
             toolchain being installed, and this action must know its checksums"
         required: false
@@ -112,6 +112,12 @@ runs:
                         ;;
                     6.4.3-RELEASE-8dfc47a85/aarch64)
                         SWIFT_OVERLAY_SHA256='f2a3bd1f24dd057ab108c02ff8972a03b694c5f55dbf95243198d37d6ff8dc43'
+                        ;;
+                    6.4.4-RELEASE-e8eb31925/x86_64)
+                        SWIFT_OVERLAY_SHA256='65719c2f3d2ebfd8daba8fbbe90348a5b3cdd4d83431a1f0d14e009bfdbd4764'
+                        ;;
+                    6.4.4-RELEASE-e8eb31925/aarch64)
+                        SWIFT_OVERLAY_SHA256='2340c6bf31892718f2aa722ef492498bea223d3565aae643b4b2573adedc40db'
                         ;;
                     *)
                         echo "::error:: No checksum for '$SWIFT_OVERLAY' on $SWIFT_OVERLAY_ARCHITECTURE"
